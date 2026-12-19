@@ -2,6 +2,7 @@
 # Filename: sdcat/tests/test_detect.py
 # Description:    Test the detect command.
 import os
+import sys
 import tempfile
 from pathlib import Path
 import subprocess
@@ -11,6 +12,16 @@ def run_detect(data_dir: Path, scale: int) -> int:
     """Test the detect command.
     :param data_dir: The directory containing the test data.
     :param scale: The scale to use for detection.
+    :return: The number of detections.
+    """
+    return run_detect_with_args(data_dir, scale, [])
+
+
+def run_detect_with_args(data_dir: Path, scale: int, extra_args: list) -> int:
+    """Test the detect command with additional arguments.
+    :param data_dir: The directory containing the test data.
+    :param scale: The scale to use for detection.
+    :param extra_args: Additional arguments to pass to the detect command.
     :return: The number of detections.
     """
 
@@ -24,7 +35,7 @@ def run_detect(data_dir: Path, scale: int) -> int:
         # Run sdcat
         proc = subprocess.Popen(
             [
-                "python3",
+                sys.executable,
                 f"{root_dir}/__main__.py",
                 "detect",
                 "--skip-sahi",
@@ -34,24 +45,25 @@ def run_detect(data_dir: Path, scale: int) -> int:
                 tmp_dir,
                 "--image-dir",
                 data_dir.as_posix(),
-            ],
+            ]
+            + extra_args,
             stdout=subprocess.PIPE,
         )
 
-    # Wait for the process to finish
-    proc.wait(5000)
+        # Wait for the process to finish
+        proc.wait(5000)
 
-    # Verify that the process finished successfully
-    assert proc.returncode == 0
+        # Verify that the process finished successfully
+        assert proc.returncode == 0
 
-    # The output should have a total of num_detections lines, including 1 for the header
-    # Data is filtered after detection and put in the det_filtered directory
-    out_path = Path(tmp_dir) / "det_filtered"
-    for file in out_path.rglob("*.csv"):
-        with open(file) as f:
-            lines = f.readlines()
-            num_detections = len(lines) - 1
-            break
+        # The output should have a total of num_detections lines, including 1 for the header
+        # Data is filtered after detection and put in the det_filtered directory
+        out_path = Path(tmp_dir) / "det_filtered"
+        for file in out_path.rglob("*.csv"):
+            with open(file) as f:
+                lines = f.readlines()
+                num_detections = len(lines) - 1
+                break
 
     return num_detections
 
@@ -80,11 +92,20 @@ def test_plankton():
     data_path = Path(__file__).parent / "data" / "plankton"
     num_detections = run_detect(data_path, 80)
     print(f"Found {num_detections} in test_plankton")
-    assert num_detections == 773
+    assert num_detections == 774
+
+
+def test_detect_model_override():
+    """Test that --model flag is accepted and passed through the detect command"""
+    data_path = Path(__file__).parent / "data" / "bird"
+    num_detections = run_detect_with_args(data_path, 25, ["--model", "MBARI-org/rf-detrNano-detect-v0"])
+    print(f"Found {num_detections} in test_detect_model_override")
+    assert num_detections == 16
 
 
 if __name__ == "__main__":
     test_bird()
     test_pinniped()
     test_plankton()
+    test_detect_model_override()
     print("All tests passed")

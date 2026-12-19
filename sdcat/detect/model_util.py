@@ -127,6 +127,11 @@ def create_model(model: str, conf: float, device: str, model_type=None):
             "model_type": "yolov5",
             "model_path": lambda: hf_hub_download("MBARI-org/megamidwater", "best.pt"),
         },
+        "MBARI-org/rf-detrNano-detect-v0": {
+            "model_type": "rfdetr",
+            "rfdetr_model_class": "RFDETRSmall",
+            "model_path": lambda: hf_hub_download("MBARI-org/rf-detrNano-detect-v0", "checkpoint_best_total.pth"),
+        },
         "MBARI-org/uav-yolov5-30k": {
             "model_type": "yolov5",
             "model_path": lambda: hf_hub_download("MBARI-org/yolov5x6-uav-30k", "yolov5x6-uav-30k.pt"),

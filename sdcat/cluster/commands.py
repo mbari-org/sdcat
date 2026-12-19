@@ -99,11 +99,13 @@ def _get_git_hash() -> str:
 @click.option("--save-dir", help="Output directory to save clustered detection results", required=True)
 @click.option("--device", help="Device to use, e.g. cpu or cuda:0 or cuda to use all cuda devices", type=str, default="cpu")
 @click.option("--use-vits", help="Set to using the predictions from the vits cluster model", is_flag=True)
+@click.option("--model", default=None, help="Model to use for feature extraction. Defaults to config.ini setting.")
 def run_cluster_det(
     det_dir,
     save_dir,
     device,
     use_vits,
+    model,
     config_ini,
     alpha,
     cluster_selection_epsilon,
@@ -140,7 +142,8 @@ def run_cluster_det(
     longitude = float(config("cluster", "longitude"))
     min_score = float(config("cluster", "min_score"))
     min_similarity = float(config("cluster", "min_similarity"))
-    model = config("cluster", "model")
+    if model is None:
+        model = config("cluster", "model")
     allowable_classes = config("cluster", "allowable_classes")
     if len(allowable_classes) > 0:
         allowable_classes = allowable_classes.split(",")
@@ -412,12 +415,14 @@ def run_cluster_det(
 @click.option("--device", help="Device to use, e.g. cpu or cuda:0 or cuda to use all cuda devices", type=str)
 @click.option("--use-vits", help="Set to using the predictions from the vits cluster model", is_flag=True)
 @click.option("--roi-listing", help="File containing list of full paths to ROI images", type=click.Path(exists=True))
+@click.option("--model", default=None, help="Model to use for feature extraction. Defaults to config.ini setting.")
 def run_cluster_roi(
     roi_dir,
     save_dir,
     device,
     use_vits,
     roi_listing,
+    model,
     config_ini,
     alpha,
     cluster_selection_epsilon,
@@ -448,7 +453,8 @@ def run_cluster_roi(
     remove_bad_images = config("cluster", "remove_bad_images") == "True"
     min_score = float(config("cluster", "min_score"))
     min_similarity = float(config("cluster", "min_similarity"))
-    model = config("cluster", "model")
+    if model is None:
+        model = config("cluster", "model")
     allowable_classes = config("cluster", "allowable_classes")
     if len(allowable_classes) > 0:
         allowable_classes = allowable_classes.split(",")
