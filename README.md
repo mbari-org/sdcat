@@ -7,8 +7,20 @@
 
 **sdcat** *Sliced Detection and Clustering Analysis Toolkit*
 
-Author: Danelle, dcline@mbari.org . Reach out if you have questions, comments, or suggestions.
+Author: Danelle, dcline@mbari.org. Reach out if you have questions, comments, or suggestions.
 
+# Who is this for?
+ 
+If you are working with images that are marine related, e.g. drone, underwater, and you want to detect objects in the images,
+and optionally cluster the detections, then this repository may be useful to you, particularly for discovery and/or
+to quickly gather training data to train a custom model.
+
+The repository is designed to be run from the command line, and can be run in a Docker container,
+without or with a GPU (recommended).  To use with a multiple gpus, use the _--device cuda_ option, e.g. --device cuda:0,1.
+
+---
+![](https://raw.githubusercontent.com/mbari-org/sdcat/main/docs/imgs/example_images.jpg)
+---
 ## Features
 
 - **Detection**: Detects objects in images using a fine-grained saliency-based detection model, and/or an object detection models with the [__SAHI__](https://github.com/obss/sahi) algorithm. These two algorithms can be combined through NMS (Non-Maximum Suppression) to produce the final detections.
@@ -78,20 +90,6 @@ Author: Danelle, dcline@mbari.org . Reach out if you have questions, comments, o
 ## Saliency detected bounding boxes
 ![](https://raw.githubusercontent.com/mbari-org/sdcat/main/docs/imgs/DSC00770_crop.jpg)
 
-
-# Who is this for?
- 
-__If your images__ look something like the image below, and you want to detect objects in the images,
-and optionally cluster the detections, then this repository may be useful to you, particularly for discovery and/or
-to quickly gather training data to train a custom model.
-
-The repository is designed to be run from the command line, and can be run in a Docker container,
-without or with a GPU (recommended).  To use with a multiple gpus, use the _--device cuda_ option, e.g. --device cuda:0,1.
-
-
----
-![](https://raw.githubusercontent.com/mbari-org/sdcat/main/docs/imgs/example_images.jpg)
----
 Detection
 ---
 Detection can be done with a fine-grained saliency-based detection model,  and/or one the following models run with the SAHI algorithm.
@@ -99,14 +97,14 @@ Both detections algorithms (saliency and object detection) are run by default an
 SAHI is short for Slicing Aided Hyper Inference, and is a method to slice images into smaller windows and run a detection model
 on the windows.
 
-| Object Detection Model                   | Description                                                             | Installation                      |
-|------------------------------------------|-------------------------------------------------------------------------|-----------------------------------|
-| hustvl/yolos-small                       | YOLOS small model, Vision Transformer (ViT)                             | included                          |
-| hustvl/yolos-tiny (default)              | YOLOS tiny model, Vision Transformer (ViT)                              | included                          |
-| MBARI-org/i2MAP-rfdetrl                  | i2MAP ONNX model for large-object detection in ISIIS plankton images    | included                          |
-| MBARI-org/i2MAP-rfdetrl-slice            | i2MAP ONNX model for sliced detection in ISIIS plankton images          | included                          |
-| MBARI-org/rf-detrNano-detect-v0          | RF-DETR Nano ONNX model for general detection in UAV images             | included                          |
-| MBARI-org/mbari-1m-single-class-yolo26s  | MBARI 1M single-class YOLO v2.6 small                                   | included                          |
+| Object Detection Model                   | Description                                                             |
+|------------------------------------------|-------------------------------------------------------------------------|
+| hustvl/yolos-small                       | YOLOS small model, Vision Transformer (ViT)                             |
+| hustvl/yolos-tiny (default)              | YOLOS tiny model, Vision Transformer (ViT)                              |
+| MBARI-org/i2MAP-rfdetrl                  | i2MAP ONNX model for large-object detection in ISIIS plankton images    |
+| MBARI-org/i2MAP-rfdetrl-slice            | i2MAP ONNX model for sliced detection in ISIIS plankton images          |
+| MBARI-org/rf-detrNano-detect-v0          | RF-DETR Nano ONNX model for general detection in UAV images             |
+| MBARI-org/mbari-1m-single-class-yolo26s  | MBARI 1M single-class YOLO v2.6 small                                   |
 
 
 To skip saliency detection, use the --skip-saliency option.
