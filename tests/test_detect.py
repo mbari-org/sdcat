@@ -95,11 +95,18 @@ def test_plankton():
     assert num_detections == 774
 
 
-def test_detect_model_override():
+def test_detect_model_override_yolo26():
     """Test that --model flag is accepted and passed through the detect command"""
     data_path = Path(__file__).parent / "data" / "bird"
-    num_detections = run_detect_with_args(data_path, 25, ["--model", "MBARI-org/rf-detrNano-detect-v0"])
-    print(f"Found {num_detections} in test_detect_model_override")
+    num_detections = run_detect_with_args(data_path, 25, ["--model", "MBARI-org/mbari-1m-single-class-yolo26s"])
+    print(f"Found {num_detections} in test_detect_model_override_yolo26")
+    assert num_detections == 16
+
+def test_mbari_yolo26s():
+    """Test that --model flag is accepted and passed through the detect command"""
+    data_path = Path(__file__).parent / "data" / "rov"
+    num_detections = run_detect_with_args(data_path, 25, ["--model", "MBARI-org/mbari-1m-single-class-yolo26s"])
+    print(f"Found {num_detections} in test_mbari_yolo26s")
     assert num_detections == 16
 
 
@@ -107,5 +114,5 @@ if __name__ == "__main__":
     test_bird()
     test_pinniped()
     test_plankton()
-    test_detect_model_override()
+    test_detect_model_override_yolo26()
     print("All tests passed")

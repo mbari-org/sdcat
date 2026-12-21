@@ -20,7 +20,7 @@ from sdcat.detect.sahi_detector import run_sahi_detect_bulk, run_sahi_detect
 from sdcat.detect.saliency_detector import run_saliency_detect, run_saliency_detect_bulk
 from sdcat.logger import info, warn, create_logger_file
 
-default_model = "MBARI-org/megamidwater"  # Fallback if not in config
+default_model = "hustvl/yolos-tiny"  # Fallback if not in config
 
 
 @click.command(

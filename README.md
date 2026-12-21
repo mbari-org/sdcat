@@ -102,12 +102,11 @@ on the windows.
 | Object Detection Model                   | Description                                                             | Installation                      |
 |------------------------------------------|-------------------------------------------------------------------------|-----------------------------------|
 | hustvl/yolos-small                       | YOLOS small model, Vision Transformer (ViT)                             | included                          |
-| hustvl/yolos-tiny                        | YOLOS tiny model, Vision Transformer (ViT)                              | included                          |
-| MBARI-org/megamidwater (default)         | MBARI midwater YOLOv5x for general detection in midwater images         | `pip install -U yolov5==7.0.14`   |
-| MBARI-org/rf-detrNano-detect-v0          | MBARI RF-DETR Small for general nano-object detection                   | `pip install -U rfdetr`           |
-| MBARI-org/rf-detrLarge-uavs-detectv0    | MBARI RF-DETR Large for general detection in UAV images                 | `pip install -U rfdetr`           |
-| MBARI-org/yolo26medium-v0                | MBARI YOLO v2.6 medium model                                            | `pip install -U ultralytics`      |
-| roboflow                                 | RF-DETR Base model from Roboflow                                        | `pip install -U inference rfdetr` |
+| hustvl/yolos-tiny (default)              | YOLOS tiny model, Vision Transformer (ViT)                              | included                          |
+| MBARI-org/i2MAP-rfdetrl                  | i2MAP ONNX model for large-object detection in ISIIS plankton images    | included                          |
+| MBARI-org/i2MAP-rfdetrl-slice            | i2MAP ONNX model for sliced detection in ISIIS plankton images          | included                          |
+| MBARI-org/rf-detrNano-detect-v0          | RF-DETR Nano ONNX model for general detection in UAV images             | included                          |
+| MBARI-org/mbari-1m-single-class-yolo26s  | MBARI 1M single-class YOLO v2.6 small                                   | included                          |
 
 
 To skip saliency detection, use the --skip-saliency option.
@@ -170,19 +169,25 @@ Pip install the sdcat package with:
 ```bash
 pip install sdcat
 ```
- 
+
+For CPU-only environments (no GPU), install torch first from the PyTorch CPU index, then install sdcat:
+
+```bash
+pip install torch==2.4.1+cpu torchvision==0.19.1+cpu --index-url https://download.pytorch.org/whl/cpu
+pip install sdcat
+```
 
 Alternatively, [Docker](https://www.docker.com) can be used to run the code. A pre-built docker image is available at [Docker Hub](https://hub.docker.com/r/mbari/sdcat) with the latest version of the code.
 
 First _Detection_
 
 ```shell
-docker run -it -v $(pwd):/data mbari/sdcat detect --image-dir /data/images --save-dir /data/detections --model MBARI-org/rf-detrLarge-uavs-detectv0
+docker run -it -v $(pwd):/data mbari/sdcat detect --image-dir /data/images --save-dir /data/detections --model hustvl/yolos-tiny
 ```
 
 Followed by _clustering_
 ```shell
-docker run -it -v $(pwd):/data mbari/sdcat cluster detections --det-dir /data/detections/ --save-dir /data/detections --model MBARI-org/rf-detrLarge-uavs-detectv0
+docker run -it -v $(pwd):/data mbari/sdcat cluster detections --det-dir /data/detections/ --save-dir /data/detections --model hustvl/yolos-tiny
 ```
 
 A GPU is recommended for clustering and detection.  If you don't have a GPU, you can still run the code, but it will be slower.
@@ -190,7 +195,7 @@ If running on a CPU, multiple cores are recommended to speed up processing.  Onc
 as the necessary information is cached to support fast iteration.
 
 ```shell
-docker run -it --gpus all -v $(pwd):/data mbari/sdcat:cuda13 detect --image-dir /data/images --save-dir /data/detections --model MBARI-org/rf-detrLarge-uavs-detectv0
+docker run -it --gpus all -v $(pwd):/data mbari/sdcat:cuda13 detect --image-dir /data/images --save-dir /data/detections --model hustvl/yolos-tiny
 ```
 
 # Usage
@@ -284,12 +289,12 @@ For clustering, the output is organized in a folder with the following structure
         ├── dino_vits8.._cluster_noise_p0.png    # Noise (unclustered) page 0 grid plot
 ```
 
-## Process images creating bounding box detections with the MBARI RF-DETR Large UAV model.
+## Process images creating bounding box detections.
 **Slice size** is the size of the detection window.  The default is to allow the SAHI algorithm to determine the slice size;
 a smaller slice size will take longer to process.
 
 ```shell
-sdcat detect --image-dir <image-dir> --save-dir <save-dir> --model MBARI-org/rf-detrLarge-uavs-detectv0 --slice-size-width 900 --slice-size-height 900
+sdcat detect --image-dir <image-dir> --save-dir <save-dir> --model hustvl/yolos-tiny --slice-size-width 900 --slice-size-height 900
 ```
 
 ## Cluster detections, using the classifications from the ViT model.
@@ -298,7 +303,7 @@ The detections are clustered using cosine similarity and embedding
 features from the default Vision Transformer (ViT) model `google/vit-base-patch16-224`
 
 ```shell
-sdcat cluster --det-dir <det-dir>/rf-detrLarge-uavs-detectv0/det_filtered --save-dir <save-dir>  --use-vits
+sdcat cluster --det-dir <det-dir>/yolos-tiny/det_filtered --save-dir <save-dir>  --use-vits
 ```
 
 # Performance Notes

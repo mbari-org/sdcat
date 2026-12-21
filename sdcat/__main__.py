@@ -26,7 +26,7 @@ from sdcat.detect.commands import run_detect
 
 create_logger_file("sdcat")
 default_data_path = Path(__file__).parent / "testdata"
-default_model = "MBARI/megabenthic"
+default_model = "hustvl/yolos-tiny"
 
 
 @click.group(context_settings={"help_option_names": ["-h", "--help"]})
@@ -42,11 +42,13 @@ cli.add_command(run_detect)
 
 
 @cli.group(name="cluster")
-def cli_cluster():
+@click.pass_context
+def cli_cluster(ctx):
     """
     Commands related to clustering images
     """
-    pass
+    ray.init(ignore_reinit_error=True)
+    ctx.call_on_close(ray.shutdown)
 
 
 cli.add_command(cli_cluster)
@@ -57,17 +59,12 @@ cli_cluster.add_command(run_cluster_roi)
 if __name__ == "__main__":
     exit_code = 0
     try:
-        ray.init(ignore_reinit_error=True)
         start = datetime.now(timezone.utc)
         cli()
         end = datetime.now(timezone.utc)
         info(f"Done. Elapsed time: {end - start} seconds")
     except Exception as e:
         err(f"Exiting. Error: {e}")
+        print(f"Exiting. Error: {e}")
         exit_code = 1
-    finally:
-        try:
-            ray.shutdown()
-        except Exception as e:
-            err(f"Error shutting down Ray: {e}")
     sys.exit(exit_code)

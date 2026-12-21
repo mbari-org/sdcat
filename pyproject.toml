@@ -1,21 +1,85 @@
-[tool.poetry]
+[project]
 name = "sdcat"
 version = "1.31.0"
 description = "Sliced Detection and Clustering Analysis Toolkit - Developed by MBARI"
 authors = [
-    "Danelle Cline <dcline@mbari.org>",
-    "Duane Edgington <duane@mbari.org>",
-    "Fernanda Lecaros Saavedra <fernandalecaros@mbari.org>",
+    {name = "Danelle Cline", email = "dcline@mbari.org"},
+    {name = "Duane Edgington", email = "duane@mbari.org"},
+    {name = "Fernanda Lecaros Saavedra", email = "fernandalecaros@mbari.org"},
 ]
-license = "Apache"
+license = {text = "Apache"}
 readme = "README.md"
-packages = [
-    { include = "sdcat" }
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "click>=8.1.7",
+    "hdbscan==0.8.42",
+    "huggingface-hub>=0.35",
+    "matplotlib==3.10.9",
+    "numpy==2.2.4",
+    "opencv-contrib-python-headless==4.10.0.84",
+    "opencv-python-headless==4.10.0.84",
+    "pandas>=2.2",
+    "pillow==13.0.0",
+    "pyephem==9.99",
+    "pytz>=2024.1",
+    "PyYAML",
+    "rich>=13.0.0",
+    "sahi==0.11.36",
+    "scikit-learn>=1.5.0,<2",
+    "scikit-image==0.24.0",
+    "seaborn>=0.13.2",
+    "torch==2.4.1",
+    "torchvision==0.19.1",
+    "tokenizers>=0.21,<0.22",
+    "transformers==4.55.4",
+    "umap-learn>=0.5.5",
+    "ephem>=4.1.6,<5",
+    "cleanvision==0.3.7",
+    "modin[all]==0.32.0",
+    "onnxruntime>=1.18",
+    "ultralytics>=8.3.0",
 ]
-exclude = ["tests"]
 
-[tool.poetry.scripts]
+[project.optional-dependencies]
+rapids = ["cuml"]
+display = ["opencv-python"]
+
+[project.scripts]
 sdcat = "sdcat.__main__:cli"
+
+[dependency-groups]
+dev = [
+    "build>=1.2.1",
+    "twine>=5.1.1",
+    "pytest>=7.0.1",
+    "mypy==1.8.0",
+    "ruff==0.2.2",
+    "syrupy==4.6.1",
+    "types-python-dateutil==2.8.2",
+    "types-PyYAML==6.0.1",
+    "types-six>=1.16.21.20240513",
+    "types-pytz>=2024.1.0.20240417,<2027.0.0.0",
+    "pre_commit==4.2.0",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sdcat"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["tests"]
 
 [tool.semantic_release]
 branch = "main"
@@ -30,8 +94,8 @@ logging_use_named_masks = true
 major_on_zero = true
 assets = []
 version_variables = ["sdcat/__init__.py:__version__"]
-version_toml = ["pyproject.toml:tool.poetry.version"]
-build_command = "pip install poetry && poetry build"
+version_toml = ["pyproject.toml:project.version"]
+build_command = "uv build"
 
 [tool.semantic_release.commit_parser_options]
 allowed_tags = [
@@ -63,55 +127,6 @@ exclude_commit_patterns = [
   # Old semantic-release version commits
   '''^\d+\.\d+\.\d+''',
 ]
-
-[tool.poetry.dependencies]
-python = ">=3.12,<3.13"
-click = ">=8.1.7"
-hdbscan = "0.8.42"
-huggingface-hub = ">=0.35"
-matplotlib = "3.10.9"
-numpy = "2.2.4"
-opencv-contrib-python-headless = "4.10.0.84"
-opencv-python-headless = "4.10.0.84"
-pandas = ">=2.2"
-pillow = "13.0.0"
-pyephem = "9.99"
-pytz = "^2024.1"
-PyYAML = "*"
-rich = ">=13.0.0"
-sahi = "0.11.36"
-scikit-learn = "^1.5.0"
-scikit-image = "0.24.0"
-seaborn = ">=0.13.2"
-torch = "2.4.1"
-torchvision = "0.19.1"
-tokenizers = ">=0.21,<0.22"
-transformers = "4.55.4"
-umap-learn = ">=0.5.5"
-ephem = "^4.1.6"
-cleanvision = "0.3.7"
-modin = {extras = ["all"], version = "0.32.0"}
-
-[tool.poetry.group.dev.dependencies]
-build = "^1.2.1"
-twine = "^5.1.1"
-pytest = "^7.0.1"
-mypy = "1.8.0"
-ruff = "0.2.2"
-syrupy = "4.6.1"
-types-python-dateutil = "2.8.2"
-types-PyYAML = "6.0.1"
-types-six = "^1.16.21.20240513"
-types-pytz = ">=2024.1.0.20240417,<2027.0.0.0"
-pre_commit = "4.2.0"
-
-[tool.poetry.extras]
-rapids = ["cuml"]
-display = ["opencv-python"]
-
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
 
 [tool.mypy]
 show_error_codes = true

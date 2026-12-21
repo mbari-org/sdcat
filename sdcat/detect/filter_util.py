@@ -69,13 +69,13 @@ def process_image(
                     cv2.LINE_AA,
                 )
             else:
-                md5_hash = hashlib.md5(p[5].encode())
+                md5_hash = hashlib.md5(str(p[5]).encode())
                 hex_color = md5_hash.hexdigest()[:6]
                 r, g, b = (int(hex_color[:2], 16), int(hex_color[2:4], 16), int(hex_color[4:], 16))
                 color = (r % 256, g % 256, b % 256)
                 img_color = cv2.rectangle(img_color, (int(p[0]), int(p[1])), (int(p[2]), int(p[3])), color, 3)
                 img_color = cv2.putText(
-                    img_color, p[5], (int(p[0]), int(p[1])), cv2.FONT_HERSHEY_SIMPLEX, 1, color, 2, cv2.LINE_AA
+                    img_color, str(p[5]), (int(p[0]), int(p[1])), cv2.FONT_HERSHEY_SIMPLEX, 1, color, 2, cv2.LINE_AA
                 )
 
         output_path = save_path_viz / f"{image_filename.stem}.jpg"
