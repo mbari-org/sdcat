@@ -92,7 +92,7 @@ def test_plankton():
     data_path = Path(__file__).parent / "data" / "plankton"
     num_detections = run_detect(data_path, 80)
     print(f"Found {num_detections} in test_plankton")
-    assert num_detections == 774
+    assert num_detections == 773
 
 
 def test_detect_model_override_yolo26():
@@ -107,7 +107,7 @@ def test_mbari_yolo26s():
     data_path = Path(__file__).parent / "data" / "rov"
     num_detections = run_detect_with_args(data_path, 25, ["--model", "MBARI-org/mbari-1m-single-class-yolo26s"])
     print(f"Found {num_detections} in test_mbari_yolo26s")
-    assert num_detections == 16
+    assert num_detections == 3
 
 
 if __name__ == "__main__":

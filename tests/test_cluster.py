@@ -20,32 +20,31 @@ def test_cluster_roi_with_model():
     data_path = Path(__file__).parent / "data" / "unknowncluster"
     root_dir = _root_dir()
 
-    tmp_dir = pathlib.Path(__file__).parent / "delme"
-    # temp_dir = os.getenv("TMPDIR", tempfile.gettempdir())
-    # with tempfile.TemporaryDirectory(dir=temp_dir) as tmp_dir:
+    temp_dir = os.getenv("TMPDIR", tempfile.gettempdir())
+    with tempfile.TemporaryDirectory(dir=temp_dir) as tmp_dir:
 
-    proc = subprocess.Popen(
-        [
-            sys.executable,
-            f"{root_dir}/__main__.py",
-            "cluster",
-            "roi",
-            "--roi-dir",
-            data_path.as_posix(),
-            "--save-dir",
-            tmp_dir,
-            "--model",
-            MODEL,
-        ],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
-    proc.wait(300)
+        proc = subprocess.Popen(
+            [
+                sys.executable,
+                f"{root_dir}/__main__.py",
+                "cluster",
+                "roi",
+                "--roi-dir",
+                data_path.as_posix(),
+                "--save-dir",
+                tmp_dir,
+                "--model",
+                MODEL,
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        proc.wait(300)
 
-    assert proc.returncode == 0
+        assert proc.returncode == 0
 
-    output_csvs = list(Path(tmp_dir).rglob("*_cluster_detections.csv"))
-    assert len(output_csvs) > 0, f"No cluster output CSV found in {tmp_dir}"
+        output_csvs = list(Path(tmp_dir).rglob("*_cluster_detections.csv"))
+        assert len(output_csvs) > 0, f"No cluster output CSV found in {tmp_dir}"
 
 
 def test_cluster_det_with_model():
