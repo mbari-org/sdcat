@@ -104,7 +104,7 @@ on the windows.
 | MBARI-org/i2MAP-rfdetrl                  | i2MAP ONNX model for large-object detection in ISIIS plankton images    |
 | MBARI-org/i2MAP-rfdetrl-slice            | i2MAP ONNX model for sliced detection in ISIIS plankton images          |
 | MBARI-org/rf-detrNano-detect-v0          | RF-DETR Nano ONNX model for general detection in UAV images             |
-| MBARI-org/mbari-1m-single-class-yolo26s  | MBARI 1M single-class YOLO v2.6 small                                   |
+| MBARI-org/mbari-1m-single-class-yolo26s  | MBARI 1M single-class YOLOv26 small                                   |
 
 
 To skip saliency detection, use the --skip-saliency option.
