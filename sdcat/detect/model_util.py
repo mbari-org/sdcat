@@ -5,10 +5,8 @@ from typing import Optional
 
 from sahi import AutoDetectionModel
 from huggingface_hub import hf_hub_download
-from transformers import AutoImageProcessor
 
-from sdcat.detect.rfdetr_model import RfdetrDetectionModel
-from sdcat.logger import err, info
+from sdcat.logger import info
 
 
 def load_category_names_from_coco(coco_json_path: str) -> list:
@@ -55,7 +53,7 @@ def create_model(model: str, conf: float, device: str, model_type=None):
         model (str): The name of the model to use. Can be a predefined name or a local file path.
         conf (float): Confidence threshold for the model.
         device (str): The device to run the model on ('cpu', 'cuda', etc.).
-        model_type (str): The type of model to use (e.g., 'yolov5', 'huggingface'). If None, will auto-detect
+        model_type (str): The type of model to use (e.g., 'ultralytics', 'onnx'). If None, will auto-detect
 
     Returns:
         detection_model: An instance of the AutoDetectionModel.
@@ -72,13 +70,9 @@ def create_model(model: str, conf: float, device: str, model_type=None):
             raise ValueError(f"No .pt or .pth file found in directory: {model}")
 
         if model_type is None:
-            known_types = ["yolov5", "yolov8", "huggingface", "yolo11", "roboflow", "rfdetr"]
-            model_type = next((t for t in known_types if t in model), None)
-
-        if model_type is None:
             raise ValueError(
                 f"Could not determine model type from directory name: {model}. "
-                "Try the --model-type option, e.g., --model-type yolov11"
+                "Try the --model-type option, e.g., --model-type onnx, --model-type ultralytics, etc."
             )
 
         model_path = str(Path(model) / pt_files[0])
@@ -99,18 +93,10 @@ def create_model(model: str, conf: float, device: str, model_type=None):
         if category_names:
             kwargs["category_names"] = category_names
 
-        # HuggingFace models require an image processor - load from local directory
-        if model_type == "huggingface":
-            image_processor = AutoImageProcessor.from_pretrained(model)
-            kwargs["image_processor"] = image_processor
-
         return AutoDetectionModel.from_pretrained(**kwargs)
 
     # Predefined model mapping
     model_map = {
-        "roboflow": {"model_type": "roboflow", "model": "RFDETRBase"},
-        "yolov8s": {"model_type": "yolov8", "model_path": "ultralyticsplus/yolov8s"},
-        "yolov8x": {"model_type": "yolov8", "model_path": "yolov8x.pt"},
         "hustvl/yolos-small": {
             "model_type": "huggingface",
             "model_path": "hustvl/yolos-small",
@@ -123,31 +109,25 @@ def create_model(model: str, conf: float, device: str, model_type=None):
             "config_path": "hustvl/yolos-tiny",
             "image_processor": "hustvl/yolos-tiny",
         },
-        "MBARI-org/megamidwater": {
-            "model_type": "yolov5",
-            "model_path": lambda: hf_hub_download("MBARI-org/megamidwater", "best.pt"),
+        "MBARI-org/i2MAP-rfdetrl": {
+            "model_type": "onnx",
+            "model_path": lambda: hf_hub_download("MBARI-org/i2MAP-rfdetrl", "rfdetrl.onnx"),
+            "config_path": lambda: hf_hub_download("MBARI-org/i2MAP-rfdetrl", "training_config.json"),
         },
-        "MBARI-org/uav-yolov5-30k": {
-            "model_type": "yolov5",
-            "model_path": lambda: hf_hub_download("MBARI-org/yolov5x6-uav-30k", "yolov5x6-uav-30k.pt"),
+        "MBARI-org/i2MAP-rfdetrl-slice": {
+            "model_type": "onnx",
+            "model_path": lambda: hf_hub_download("MBARI-org/i2MAP-rfdetrl-slice", "rfdetrl-20161128.onnx"),
+            "config_path": lambda: hf_hub_download("MBARI-org/i2MAP-rfdetrl-slice", "training_config.json"),
         },
-        "MBARI-org/rf-detrLarge-uavs-detectv0": {
-            "model_type": "rfdetr",
-            "rfdetr_model_class": "RFDETRLarge",
-            "model_path": lambda: hf_hub_download("MBARI-org/rf-detrLarge-uavs-detectv0", "checkpoint_best_total.pth"),
+        "MBARI-org/rf-detrNano-detect-v0": {
+            "model_type": "onnx",
+            "model_path": lambda: hf_hub_download("MBARI-org/rf-detrNano-detect-v0", "rfdetr-nano.onnx"),
+            "config_path": lambda: hf_hub_download("MBARI-org/rf-detrNano-detect-v0", "training_config.json"),
         },
-        "MBARI-org/uav-yolov5-18k": {
-            "model_type": "yolov5",
-            "model_path": lambda: hf_hub_download("MBARI-org/yolov5-uav-18k", "yolov5x6-uav-18k.pt"),
-        },
-        "MBARI-org/yolo11x-uavs-detect": {
-            "model_type": "yolo11",
-            "model_path": lambda: hf_hub_download("MBARI-org/yolo11x-uavs-detect", "uavs-oneclass-best.pt"),
-        },
-        "FathomNet/MBARI-315k-yolov5": {
-            "model_type": "yolov5",
-            "model_path": lambda: hf_hub_download("FathomNet/MBARI-315k-yolov5", "mbari_315k_yolov5.pt"),
-        },
+        "MBARI-org/mbari-1m-single-class-yolo26s": {
+            "model_type": "ultralytics",
+            "model_path": lambda: hf_hub_download("MBARI-org/mbari-1m-single-class-yolo26s", "mbari-1m-single-class-yolo26s.pt")
+        }
     }
 
     if model not in model_map:
@@ -165,22 +145,13 @@ def create_model(model: str, conf: float, device: str, model_type=None):
 
     config_path = model_info.get("config_path", None)
     image_processor_name = model_info.get("image_processor", None)
- 
-    # Handle pretrained RF-DETR models with custom wrapper
-    if model_type == "rfdetr":
-        from rfdetr.detr import RFDETRBase, RFDETRLarge, RFDETRMedium, RFDETRNano, RFDETRSmall
-        rfdetr_model_class = model_info.get("rfdetr_model_class", "RFDETRLarge")
-        model_classes = {
-            "RFDETRBase": RFDETRBase,
-            "RFDETRLarge": RFDETRLarge,
-            "RFDETRMedium": RFDETRMedium,
-            "RFDETRNano": RFDETRNano,
-            "RFDETRSmall": RFDETRSmall,
-        }
-        model_class = model_classes.get(rfdetr_model_class, RFDETRLarge)
-        model = model_class(pretrain_weights=model_path)
-        detection_model = RfdetrDetectionModel(model=model, device=device, confidence_threshold=conf)
-        return detection_model
+
+    # Handle ONNX models via onnxruntime
+    if model_type == "onnx":
+        from sdcat.detect.onnx_model import OnnxDetectionModel
+        cfg = model_map[model]["config_path"]
+        config_path = cfg() if callable(cfg) else cfg
+        return OnnxDetectionModel(model_path=model_path, device=device, confidence_threshold=conf, config_path=config_path)
 
     # Build kwargs for AutoDetectionModel (for other model types)
     kwargs = {
@@ -191,11 +162,10 @@ def create_model(model: str, conf: float, device: str, model_type=None):
 
     if model_path:
         kwargs["model_path"] = model_path
-    if category_names is not None:
-        kwargs["category_names"] = category_names
     if config_path:
         kwargs["config_path"] = config_path
     if image_processor_name:
+        from transformers import AutoImageProcessor
         # HuggingFace models require an image processor
         image_processor = AutoImageProcessor.from_pretrained(image_processor_name)
         kwargs["image_processor"] = image_processor

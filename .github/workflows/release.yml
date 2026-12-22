@@ -23,16 +23,17 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install Poetry
-        run: |
-          curl -sSL https://install.python-poetry.org | python3 -
-          echo "${HOME}/.local/bin" >> $GITHUB_PATH
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          version: "latest"
 
       - name: Install dependencies
-        run: poetry install
+        run: uv sync --group dev
 
       - name: Set PYTHONPATH to subdirectory sdcat
         run: echo "PYTHONPATH=." >> $GITHUB_ENV
+
       - name: Check release status
         id: release-status
         env:
@@ -64,24 +65,20 @@ jobs:
 #        env:
 #          TEST_PYPI_TOKEN: ${{ secrets.TEST_PYPI_TOKEN }}
 #        run: |
-#          poetry config repositories.test-pypi https://test.pypi.org/legacy/
-#          poetry config pypi-token.test-pypi $TEST_PYPI_TOKEN
-#          poetry publish -r test-pypi -u __token__
+#          uv publish --index testpypi --token $TEST_PYPI_TOKEN
 
       - if: steps.release-status.outputs.released == 'true'
         name: Release to PyPI
         id: pypi-release
         env:
           PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}
-        run: |
-          poetry config pypi-token.pypi $PYPI_TOKEN
-          poetry publish
+        run: uv publish --token $PYPI_TOKEN
 
       - name: Clean up build artifacts
         run: rm -rf dist/
 
-      - name: Clear Poetry cache
-        run: poetry cache clear pypi --all
+      - name: Clear uv cache
+        run: uv cache clean
 
       - name: Get PyPI version
         id: get_pypi_version
@@ -101,19 +98,3 @@ jobs:
 #          docker buildx create --name mybuilder --platform linux/amd64 --use
 #          docker buildx build --no-cache --push --platform linux/amd64 -t mbari/sdcat:${{ env.VERSION }}-cuda124 --label GIT_VERSION=${{ env.VERSION }} --label IMAGE_URI=mbari/sdcat:${{ env.VERSION }}-cuda124 -f docker/Dockerfile.cuda .
 #          docker buildx build --no-cache --push --platform linux/amd64 -t mbari/sdcat:${{ env.VERSION }} -t mbari/sdcat:latest --label GIT_VERSION=${{ env.VERSION }} --label IMAGE_URI=mbari/sdcat:${{ env.VERSION }} -f docker/Dockerfile .
-  push_readme_to_dockerhub:
-    runs-on: ubuntu-latest
-    name: Push README to Docker Hub
-    steps:
-      - name: git checkout
-        uses: actions/checkout@v7
-      - name: push README to Dockerhub
-        uses: christian-korneck/update-container-description-action@v1
-        env:
-          DOCKER_USER: ${{ secrets.DOCKERHUB_USERNAME }}
-          DOCKER_PASS: ${{ secrets.DOCKERHUB_TOKEN }}
-        with:
-          destination_container_repo: mbari/sdcat:latest
-          provider: dockerhub
-          short_description: 'Sliced Detection and Clustering Analysis Toolkit (SDCAT)'
-          readme_file: 'README.md'

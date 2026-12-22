@@ -5,14 +5,26 @@
 [![Docker Image Version (latest semver)](https://img.shields.io/docker/v/mbari/sdcat?sort=semver)](https://hub.docker.com/r/mbari/sdcat)
 [![Docker Pulls](https://img.shields.io/docker/pulls/mbari/sdcat)](https://hub.docker.com/r/mbari/sdcat)
 
-**sdcat*** Sliced Detection and Clustering Analysis Toolkit*
+**sdcat** *Sliced Detection and Clustering Analysis Toolkit*
 
-Author: Danelle, dcline@mbari.org . Reach out if you have questions, comments, or suggestions.
+Author: Danelle, dcline@mbari.org. Reach out if you have questions, comments, or suggestions.
 
+# Who is this for?
+ 
+If you are working with images that are marine related, e.g. drone, underwater, and you want to detect objects in the images,
+and optionally cluster the detections, then this repository may be useful to you, particularly for discovery and/or
+to quickly gather training data to train a custom model.
+
+The repository is designed to be run from the command line, and can be run in a Docker container,
+without or with a GPU (recommended).  To use with a multiple gpus, use the _--device cuda_ option, e.g. --device cuda:0,1.
+
+---
+![](https://raw.githubusercontent.com/mbari-org/sdcat/main/docs/imgs/example_images.jpg)
+---
 ## Features
 
 - **Detection**: Detects objects in images using a fine-grained saliency-based detection model, and/or an object detection models with the [__SAHI__](https://github.com/obss/sahi) algorithm. These two algorithms can be combined through NMS (Non-Maximum Suppression) to produce the final detections.
-  * The detection models include YOLOv8s, YOLOS, and various MBARI-specific models for midwater and UAV images.
+  * The detection models include YOLOS, RF-DETR, YOLO26, and various MBARI-specific models for midwater and UAV images.
   * The [__SAHI__](https://github.com/obss/sahi) algorithm slices images into smaller windows and runs a detection model on the windows to improve detection accuracy.
 - **Clustering**: Clusters the detections using a Vision Transformer (ViT) model and the [__HDBSCAN__](https://hdbscan.readthedocs.io/en/latest/how_hdbscan_works.html) algorithm with a cosine similarity metric.
 - **Analysis**: Analyzes the clustering results.
@@ -78,21 +90,6 @@ Author: Danelle, dcline@mbari.org . Reach out if you have questions, comments, o
 ## Saliency detected bounding boxes
 ![](https://raw.githubusercontent.com/mbari-org/sdcat/main/docs/imgs/DSC00770_crop.jpg)
 
-
-# Who is this for?
- 
-__If your images__ look something like the image below, and you want to detect objects in the images,
-and optionally cluster the detections, then this repository may be useful to you, particularly for discovery and/or
-to quickly gather training data to train a custom model.
-
-The repository is designed to be run from the command line, and can be run in a Docker container,
-without or with a GPU (recommended).  To use with a multiple gpus, use the _--device cuda_ option
-To use with a single gpu, use the _--device cuda:0,1_ option
-
-
----
-![](https://raw.githubusercontent.com/mbari-org/sdcat/main/docs/imgs/example_images.jpg)
----
 Detection
 ---
 Detection can be done with a fine-grained saliency-based detection model,  and/or one the following models run with the SAHI algorithm.
@@ -100,18 +97,14 @@ Both detections algorithms (saliency and object detection) are run by default an
 SAHI is short for Slicing Aided Hyper Inference, and is a method to slice images into smaller windows and run a detection model
 on the windows.
 
-| Object Detection Model           | Description                                                        | Installation                         |
-|----------------------------------|--------------------------------------------------------------------|--------------------------------------|
-| yolov8s                          | YOLOv8s model from Ultralytics                                     | `pip install -U ultralytics`         |
-| yolov11s                         | YOLOv11s model from Ultralytics                                    | `pip install -U ultralytics`         |
-| hustvl/yolos-small               | YOLOS model a Vision Transformer (ViT)                             | included                             |
-| hustvl/yolos-tiny                | YOLOS model a Vision Transformer (ViT)                             | included                             |
-| MBARI-org/megamidwater (default) | MBARI midwater YOLOv5x for general detection in midwater images    | `pip install -U yolov5==7.0.14`      |
-| MBARI-org/uav-yolov5             | MBARI UAV YOLOv5x for general detection in UAV images              | `pip install -U yolov5==7.0.14`      |
-| MBARI-org/yolov5x6-uavs-oneclass | MBARI UAV YOLOv5x for general detection in UAV images single class | `pip install -U yolov5==7.0.14`      |
-| FathomNet/MBARI-315k-yolov5      | MBARI YOLOv5x for general detection in benthic images              | `pip install -U yolov5==7.0.14`      |
-| rfdetr-base                      | RF-DETR base model                                                 | `pip install -U inference rfdetr`    |
-| rfdetr-large                     | RF-DETR large model                                                | `pip install -U inference rfdetr`    |
+| Object Detection Model                   | Description                                                             |
+|------------------------------------------|-------------------------------------------------------------------------|
+| hustvl/yolos-small                       | YOLOS small model, Vision Transformer (ViT)                             |
+| hustvl/yolos-tiny (default)              | YOLOS tiny model, Vision Transformer (ViT)                              |
+| MBARI-org/i2MAP-rfdetrl                  | i2MAP ONNX model for large-object detection in ISIIS plankton images    |
+| MBARI-org/i2MAP-rfdetrl-slice            | i2MAP ONNX model for sliced detection in ISIIS plankton images          |
+| MBARI-org/rf-detrNano-detect-v0          | RF-DETR Nano ONNX model for general detection in UAV images             |
+| MBARI-org/mbari-1m-single-class-yolo26s  | MBARI 1M single-class YOLO v2.6 small                                   |
 
 
 To skip saliency detection, use the --skip-saliency option.
@@ -174,19 +167,25 @@ Pip install the sdcat package with:
 ```bash
 pip install sdcat
 ```
- 
+
+For CPU-only environments (no GPU), install torch first from the PyTorch CPU index, then install sdcat:
+
+```bash
+pip install torch==2.4.1+cpu torchvision==0.19.1+cpu --index-url https://download.pytorch.org/whl/cpu
+pip install sdcat
+```
 
 Alternatively, [Docker](https://www.docker.com) can be used to run the code. A pre-built docker image is available at [Docker Hub](https://hub.docker.com/r/mbari/sdcat) with the latest version of the code.
 
 First _Detection_
 
 ```shell
-docker run -it -v $(pwd):/data mbari/sdcat detect --image-dir /data/images --save-dir /data/detections --model MBARI-org/uav-yolov5
+docker run -it -v $(pwd):/data mbari/sdcat detect --image-dir /data/images --save-dir /data/detections --model hustvl/yolos-tiny
 ```
 
 Followed by _clustering_
 ```shell
-docker run -it -v $(pwd):/data mbari/sdcat cluster detections --det-dir /data/detections/ --save-dir /data/detections --model MBARI-org/uav-yolov5
+docker run -it -v $(pwd):/data mbari/sdcat cluster detections --det-dir /data/detections/ --save-dir /data/detections --model hustvl/yolos-tiny
 ```
 
 A GPU is recommended for clustering and detection.  If you don't have a GPU, you can still run the code, but it will be slower.
@@ -194,7 +193,7 @@ If running on a CPU, multiple cores are recommended to speed up processing.  Onc
 as the necessary information is cached to support fast iteration.
 
 ```shell
-docker run -it --gpus all -v $(pwd):/data mbari/sdcat:cuda13 detect --image-dir /data/images --save-dir /data/detections --model MBARI-org/uav-yolov5
+docker run -it --gpus all -v $(pwd):/data mbari/sdcat:cuda13 detect --image-dir /data/images --save-dir /data/detections --model hustvl/yolos-tiny
 ```
 
 # Usage
@@ -288,23 +287,21 @@ For clustering, the output is organized in a folder with the following structure
         ├── dino_vits8.._cluster_noise_p0.png    # Noise (unclustered) page 0 grid plot
 ```
 
-## Process images creating bounding box detections with the YOLOv8s model.
-The YOLOv8s model is not as accurate as other models, but is fast and good for detecting larger objects in images,
-and good for experiments and quick results.
+## Process images creating bounding box detections.
 **Slice size** is the size of the detection window.  The default is to allow the SAHI algorithm to determine the slice size;
 a smaller slice size will take longer to process.
 
 ```shell
-sdcat detect --image-dir <image-dir> --save-dir <save-dir> --model yolov8s --slice-size-width 900 --slice-size-height 900
+sdcat detect --image-dir <image-dir> --save-dir <save-dir> --model hustvl/yolos-tiny --slice-size-width 900 --slice-size-height 900
 ```
 
-## Cluster detections from the YOLOv8s model, but use the classifications from the ViT model.
+## Cluster detections, using the classifications from the ViT model.
 
-Cluster the detections from the YOLOv8s model.  The detections are clustered using cosine similarity and embedding
+The detections are clustered using cosine similarity and embedding
 features from the default Vision Transformer (ViT) model `google/vit-base-patch16-224`
 
 ```shell
-sdcat cluster --det-dir <det-dir>/yolov8s/det_filtered --save-dir <save-dir>  --use-vits
+sdcat cluster --det-dir <det-dir>/yolos-tiny/det_filtered --save-dir <save-dir>  --use-vits
 ```
 
 # Performance Notes

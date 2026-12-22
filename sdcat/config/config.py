@@ -31,11 +31,10 @@ class Config:
             for line in lines:
                 info(line.strip())
 
-            if not path:
-                info(
-                    "============ You can override these settings by creating a customconfig.ini file and pass that "
-                    "in with --config=customconfig.ini ====="
-                )
+            info(
+                "============ You can override these settings by creating a customconfig.ini file and pass that "
+                "in with --config=customconfig.ini OR override with command line options for a particular setting====="
+            )
 
     def __call__(self, *args, **kwargs):
         assert len(args) == 2

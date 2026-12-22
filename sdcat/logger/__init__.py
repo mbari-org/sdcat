@@ -4,6 +4,7 @@
 
 import logging
 import os
+import sys
 from pathlib import Path
 from datetime import datetime as dt, timezone
 
@@ -50,6 +51,13 @@ class CustomLogger(Singleton):
         handler = logging.FileHandler(self.log_filename, mode="w")
         handler.setFormatter(formatter)
         handler.setLevel(logging.INFO)
+        self.logger.addHandler(handler)
+
+        # Always log to stdout
+        handler = logging.StreamHandler(sys.stdout)
+        handler.setFormatter(formatter)
+        handler.setLevel(logging.INFO)
+
         self.logger.addHandler(handler)
 
     def loggers(self) -> logging.Logger:
