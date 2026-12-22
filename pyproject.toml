@@ -1,6 +1,6 @@
 [project]
 name = "sdcat"
-version = "1.31.0"
+version = "1.32.0"
 description = "Sliced Detection and Clustering Analysis Toolkit - Developed by MBARI"
 authors = [
     {name = "Danelle Cline", email = "dcline@mbari.org"},

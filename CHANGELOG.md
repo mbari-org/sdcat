@@ -2,6 +2,401 @@
 
 
 
+## v1.32.0 (2026-12-22)
+
+### Build
+
+* build(deps): bump the python-security group across 1 directory with 9 updates (#59)
+
+Bumps the python-security group with 9 updates in the / directory:
+
+| Package | From | To |
+| --- | --- | --- |
+| [pillow](https://github.com/python-pillow/Pillow) | `10.4.0` | `13.0.0` |
+| [certifi](https://github.com/certifi/python-certifi) | `2026.4.22` | `2026.10.18` |
+| [filelock](https://github.com/tox-dev/filelock) | `3.29.0` | `4.3.0` |
+| [mistune](https://github.com/lepture/mistune) | `3.3.3` | `3.3.4` |
+| [msgpack](https://github.com/msgpack/msgpack-python) | `1.2.1` | `1.2.3` |
+| [notebook](https://github.com/jupyter/notebook) | `7.5.6` | `7.6.3` |
+| [ray](https://github.com/ray-project/ray) | `2.56.0` | `2.57.0` |
+| [soupsieve](https://github.com/facelessuser/soupsieve) | `2.9` | `4.0` |
+| [tornado](https://github.com/tornadoweb/tornado) | `6.5.8` | `6.6.1` |
+
+
+
+Updates `pillow` from 10.4.0 to 13.0.0
+- [Release notes](https://github.com/python-pillow/Pillow/releases)
+- [Changelog](https://github.com/python-pillow/Pillow/blob/main/CHANGES.rst)
+- [Commits](https://github.com/python-pillow/Pillow/compare/10.4.0...13.0.0)
+
+Updates `certifi` from 2026.4.22 to 2026.10.18
+- [Commits](https://github.com/certifi/python-certifi/compare/2026.04.22...2026.10.18)
+
+Updates `filelock` from 3.29.0 to 4.3.0
+- [Release notes](https://github.com/tox-dev/filelock/releases)
+- [Changelog](https://github.com/tox-dev/filelock/blob/main/docs/changelog.rst)
+- [Commits](https://github.com/tox-dev/filelock/compare/3.29.0...4.3.0)
+
+Updates `mistune` from 3.3.3 to 3.3.4
+- [Release notes](https://github.com/lepture/mistune/releases)
+- [Changelog](https://github.com/lepture/mistune/blob/main/docs/changes.rst)
+- [Commits](https://github.com/lepture/mistune/compare/v3.3.3...v3.3.4)
+
+Updates `msgpack` from 1.2.1 to 1.2.3
+- [Release notes](https://github.com/msgpack/msgpack-python/releases)
+- [Changelog](https://github.com/msgpack/msgpack-python/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/msgpack/msgpack-python/compare/v1.2.1...v1.2.3)
+
+Updates `notebook` from 7.5.6 to 7.6.3
+- [Release notes](https://github.com/jupyter/notebook/releases)
+- [Changelog](https://github.com/jupyter/notebook/blob/@jupyter-notebook/tree@7.6.3/CHANGELOG.md)
+- [Commits](https://github.com/jupyter/notebook/compare/@jupyter-notebook/tree@7.5.6...@jupyter-notebook/tree@7.6.3)
+
+Updates `ray` from 2.56.0 to 2.57.0
+- [Release notes](https://github.com/ray-project/ray/releases)
+- [Commits](https://github.com/ray-project/ray/compare/ray-2.56.0...ray-2.57.0)
+
+Updates `soupsieve` from 2.9 to 4.0
+- [Release notes](https://github.com/facelessuser/soupsieve/releases)
+- [Commits](https://github.com/facelessuser/soupsieve/compare/2.9...4.0)
+
+Updates `tornado` from 6.5.8 to 6.6.1
+- [Changelog](https://github.com/tornadoweb/tornado/blob/master/docs/releases.rst)
+- [Commits](https://github.com/tornadoweb/tornado/compare/v6.5.8...v6.6.1)
+
+---
+updated-dependencies:
+- dependency-name: pillow
+  dependency-version: 13.0.0
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: certifi
+  dependency-version: 2026.10.18
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: filelock
+  dependency-version: 4.3.0
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: mistune
+  dependency-version: 3.3.4
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: msgpack
+  dependency-version: 1.2.3
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: notebook
+  dependency-version: 7.6.3
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: ray
+  dependency-version: 2.57.0
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: soupsieve
+  dependency-version: &#39;4.0&#39;
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: tornado
+  dependency-version: 6.6.1
+  dependency-type: direct:production
+  dependency-group: python-security
+...
+
+Signed-off-by: dependabot[bot] &lt;support@github.com&gt;
+Co-authored-by: dependabot[bot] &lt;49699333+dependabot[bot]@users.noreply.github.com&gt; ([`61f03d3`](https://github.com/mbari-org/sdcat/commit/61f03d3ba9001fcd54c6b30a299499f170825f38))
+
+* build(deps): bump the python-security group across 1 directory with 8 updates (#60)
+
+Bumps the python-security group with 8 updates in the / directory:
+
+| Package | From | To |
+| --- | --- | --- |
+| [pillow](https://github.com/python-pillow/Pillow) | `10.4.0` | `13.0.0` |
+| [filelock](https://github.com/tox-dev/filelock) | `3.29.0` | `4.3.0` |
+| [mistune](https://github.com/lepture/mistune) | `3.3.3` | `3.3.4` |
+| [msgpack](https://github.com/msgpack/msgpack-python) | `1.2.1` | `1.2.3` |
+| [notebook](https://github.com/jupyter/notebook) | `7.5.6` | `7.6.3` |
+| [ray](https://github.com/ray-project/ray) | `2.56.0` | `2.57.0` |
+| [soupsieve](https://github.com/facelessuser/soupsieve) | `2.9` | `4.0` |
+| [tornado](https://github.com/tornadoweb/tornado) | `6.5.8` | `6.6.1` |
+
+
+
+Updates `pillow` from 10.4.0 to 13.0.0
+- [Release notes](https://github.com/python-pillow/Pillow/releases)
+- [Changelog](https://github.com/python-pillow/Pillow/blob/main/CHANGES.rst)
+- [Commits](https://github.com/python-pillow/Pillow/compare/10.4.0...13.0.0)
+
+Updates `filelock` from 3.29.0 to 4.3.0
+- [Release notes](https://github.com/tox-dev/filelock/releases)
+- [Changelog](https://github.com/tox-dev/filelock/blob/main/docs/changelog.rst)
+- [Commits](https://github.com/tox-dev/filelock/compare/3.29.0...4.3.0)
+
+Updates `mistune` from 3.3.3 to 3.3.4
+- [Release notes](https://github.com/lepture/mistune/releases)
+- [Changelog](https://github.com/lepture/mistune/blob/main/docs/changes.rst)
+- [Commits](https://github.com/lepture/mistune/compare/v3.3.3...v3.3.4)
+
+Updates `msgpack` from 1.2.1 to 1.2.3
+- [Release notes](https://github.com/msgpack/msgpack-python/releases)
+- [Changelog](https://github.com/msgpack/msgpack-python/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/msgpack/msgpack-python/compare/v1.2.1...v1.2.3)
+
+Updates `notebook` from 7.5.6 to 7.6.3
+- [Release notes](https://github.com/jupyter/notebook/releases)
+- [Changelog](https://github.com/jupyter/notebook/blob/@jupyter-notebook/tree@7.6.3/CHANGELOG.md)
+- [Commits](https://github.com/jupyter/notebook/compare/@jupyter-notebook/tree@7.5.6...@jupyter-notebook/tree@7.6.3)
+
+Updates `ray` from 2.56.0 to 2.57.0
+- [Release notes](https://github.com/ray-project/ray/releases)
+- [Commits](https://github.com/ray-project/ray/compare/ray-2.56.0...ray-2.57.0)
+
+Updates `soupsieve` from 2.9 to 4.0
+- [Release notes](https://github.com/facelessuser/soupsieve/releases)
+- [Commits](https://github.com/facelessuser/soupsieve/compare/2.9...4.0)
+
+Updates `tornado` from 6.5.8 to 6.6.1
+- [Changelog](https://github.com/tornadoweb/tornado/blob/master/docs/releases.rst)
+- [Commits](https://github.com/tornadoweb/tornado/compare/v6.5.8...v6.6.1)
+
+---
+updated-dependencies:
+- dependency-name: pillow
+  dependency-version: 13.0.0
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: filelock
+  dependency-version: 4.3.0
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: mistune
+  dependency-version: 3.3.4
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: msgpack
+  dependency-version: 1.2.3
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: notebook
+  dependency-version: 7.6.3
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: ray
+  dependency-version: 2.57.0
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: soupsieve
+  dependency-version: &#39;4.0&#39;
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: tornado
+  dependency-version: 6.6.1
+  dependency-type: direct:production
+  dependency-group: python-security
+...
+
+Signed-off-by: dependabot[bot] &lt;support@github.com&gt;
+Co-authored-by: dependabot[bot] &lt;49699333+dependabot[bot]@users.noreply.github.com&gt; ([`5708e7b`](https://github.com/mbari-org/sdcat/commit/5708e7b4d6b2479da530a1de5fc25772278f24a6))
+
+* build(deps): bump the python-security group across 1 directory with 8 updates (#45)
+
+Bumps the python-security group with 8 updates in the / directory:
+
+| Package | From | To |
+| --- | --- | --- |
+| [pillow](https://github.com/python-pillow/Pillow) | `10.4.0` | `12.3.0` |
+| [bleach](https://github.com/mozilla/bleach) | `6.3.0` | `6.4.0` |
+| [idna](https://github.com/kjd/idna) | `3.13` | `3.15` |
+| [jupyter-server](https://github.com/jupyter-server/jupyter_server) | `2.18.2` | `2.20.0` |
+| [jupyterlab](https://github.com/jupyterlab/jupyterlab) | `4.5.7` | `4.5.11` |
+| [mistune](https://github.com/lepture/mistune) | `3.2.1` | `3.3.3` |
+| [msgpack](https://github.com/msgpack/msgpack-python) | `1.1.2` | `1.2.1` |
+| [soupsieve](https://github.com/facelessuser/soupsieve) | `2.8.3` | `2.9` |
+
+
+
+Updates `pillow` from 10.4.0 to 12.3.0
+- [Release notes](https://github.com/python-pillow/Pillow/releases)
+- [Changelog](https://github.com/python-pillow/Pillow/blob/main/CHANGES.rst)
+- [Commits](https://github.com/python-pillow/Pillow/compare/10.4.0...12.3.0)
+
+Updates `bleach` from 6.3.0 to 6.4.0
+- [Changelog](https://github.com/mozilla/bleach/blob/main/CHANGES)
+- [Commits](https://github.com/mozilla/bleach/compare/v6.3.0...v6.4.0)
+
+Updates `idna` from 3.13 to 3.15
+- [Release notes](https://github.com/kjd/idna/releases)
+- [Changelog](https://github.com/kjd/idna/blob/master/HISTORY.md)
+- [Commits](https://github.com/kjd/idna/compare/v3.13...v3.15)
+
+Updates `jupyter-server` from 2.18.2 to 2.20.0
+- [Release notes](https://github.com/jupyter-server/jupyter_server/releases)
+- [Changelog](https://github.com/jupyter-server/jupyter_server/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/jupyter-server/jupyter_server/compare/v2.18.2...v2.20.0)
+
+Updates `jupyterlab` from 4.5.7 to 4.5.11
+- [Release notes](https://github.com/jupyterlab/jupyterlab/releases)
+- [Changelog](https://github.com/jupyterlab/jupyterlab/blob/main/RELEASE.md)
+- [Commits](https://github.com/jupyterlab/jupyterlab/compare/@jupyterlab/lsp@4.5.7...@jupyterlab/lsp@4.5.11)
+
+Updates `mistune` from 3.2.1 to 3.3.3
+- [Release notes](https://github.com/lepture/mistune/releases)
+- [Changelog](https://github.com/lepture/mistune/blob/main/docs/changes.rst)
+- [Commits](https://github.com/lepture/mistune/compare/v3.2.1...v3.3.3)
+
+Updates `msgpack` from 1.1.2 to 1.2.1
+- [Release notes](https://github.com/msgpack/msgpack-python/releases)
+- [Changelog](https://github.com/msgpack/msgpack-python/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/msgpack/msgpack-python/compare/v1.1.2...v1.2.1)
+
+Updates `soupsieve` from 2.8.3 to 2.9
+- [Release notes](https://github.com/facelessuser/soupsieve/releases)
+- [Commits](https://github.com/facelessuser/soupsieve/compare/2.8.3...2.9)
+
+---
+updated-dependencies:
+- dependency-name: bleach
+  dependency-version: 6.4.0
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: idna
+  dependency-version: &#39;3.15&#39;
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: jupyter-server
+  dependency-version: 2.20.0
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: jupyterlab
+  dependency-version: 4.5.10
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: mistune
+  dependency-version: 3.3.3
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: msgpack
+  dependency-version: 1.2.1
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: pillow
+  dependency-version: 12.3.0
+  dependency-type: direct:production
+  dependency-group: python-security
+- dependency-name: soupsieve
+  dependency-version: &#39;2.9&#39;
+  dependency-type: direct:production
+  dependency-group: python-security
+...
+
+Signed-off-by: dependabot[bot] &lt;support@github.com&gt;
+Co-authored-by: dependabot[bot] &lt;49699333+dependabot[bot]@users.noreply.github.com&gt; ([`0a98e11`](https://github.com/mbari-org/sdcat/commit/0a98e11d4f6a5055f07f213875c009b58ff97d5b))
+
+* build(deps): bump pyarrow from 24.0.0 to 25.0.1 (#43)
+
+Bumps [pyarrow](https://github.com/apache/arrow) from 24.0.0 to 25.0.1.
+- [Release notes](https://github.com/apache/arrow/releases)
+- [Commits](https://github.com/apache/arrow/compare/apache-arrow-24.0.0...apache-arrow-25.0.1)
+
+---
+updated-dependencies:
+- dependency-name: pyarrow
+  dependency-version: 25.0.1
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
+
+Signed-off-by: dependabot[bot] &lt;support@github.com&gt;
+Co-authored-by: dependabot[bot] &lt;49699333+dependabot[bot]@users.noreply.github.com&gt; ([`e561ad9`](https://github.com/mbari-org/sdcat/commit/e561ad92c4cd82dcdfc9506739bad205f43cc4f2))
+
+* build(deps): bump nvidia/cuda in /docker (#58)
+
+Bumps nvidia/cuda from 13.0.1-base-ubuntu22.04 to 13.5.1-base-ubuntu22.04.
+
+---
+updated-dependencies:
+- dependency-name: nvidia/cuda
+  dependency-version: 13.5.1-base-ubuntu22.04
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] &lt;support@github.com&gt;
+Co-authored-by: dependabot[bot] &lt;49699333+dependabot[bot]@users.noreply.github.com&gt; ([`d0ac0ca`](https://github.com/mbari-org/sdcat/commit/d0ac0cae2cd61a4b6cdf2d919be070376a0f0a83))
+
+* build(deps): bump tornado from 6.5.5 to 6.5.8 (#34)
+
+Bumps [tornado](https://github.com/tornadoweb/tornado) from 6.5.5 to 6.5.8.
+- [Changelog](https://github.com/tornadoweb/tornado/blob/master/docs/releases.rst)
+- [Commits](https://github.com/tornadoweb/tornado/compare/v6.5.5...v6.5.8)
+
+---
+updated-dependencies:
+- dependency-name: tornado
+  dependency-version: 6.5.8
+  dependency-type: direct:production
+...
+
+Signed-off-by: dependabot[bot] &lt;support@github.com&gt;
+Co-authored-by: dependabot[bot] &lt;49699333+dependabot[bot]@users.noreply.github.com&gt; ([`f70dbf1`](https://github.com/mbari-org/sdcat/commit/f70dbf1f937de8244ba50b3373dd3c1bb4dcafe4))
+
+* build(deps): bump ray from 2.55.1 to 2.56.0 (#30)
+
+Bumps [ray](https://github.com/ray-project/ray) from 2.55.1 to 2.56.0.
+- [Release notes](https://github.com/ray-project/ray/releases)
+- [Commits](https://github.com/ray-project/ray/compare/ray-2.55.1...ray-2.56.0)
+
+---
+updated-dependencies:
+- dependency-name: ray
+  dependency-version: 2.56.0
+  dependency-type: direct:production
+...
+
+Signed-off-by: dependabot[bot] &lt;support@github.com&gt;
+Co-authored-by: dependabot[bot] &lt;49699333+dependabot[bot]@users.noreply.github.com&gt; ([`2a2c189`](https://github.com/mbari-org/sdcat/commit/2a2c189b5d823e689ced45b714e0bd2eb38e827a))
+
+* build(deps): bump setuptools from 82.0.1 to 83.0.0 (#29)
+
+Bumps [setuptools](https://github.com/pypa/setuptools) from 82.0.1 to 83.0.0.
+- [Release notes](https://github.com/pypa/setuptools/releases)
+- [Changelog](https://github.com/pypa/setuptools/blob/main/NEWS.rst)
+- [Commits](https://github.com/pypa/setuptools/compare/v82.0.1...v83.0.0)
+
+---
+updated-dependencies:
+- dependency-name: setuptools
+  dependency-version: 83.0.0
+  dependency-type: direct:production
+...
+
+Signed-off-by: dependabot[bot] &lt;support@github.com&gt;
+Co-authored-by: dependabot[bot] &lt;49699333+dependabot[bot]@users.noreply.github.com&gt; ([`38cbf75`](https://github.com/mbari-org/sdcat/commit/38cbf75601952c7fd002b861cbfbb07d6eb5342d))
+
+* build: bump to cuda 13 ([`c87e886`](https://github.com/mbari-org/sdcat/commit/c87e8864485c05201f7910d79de86f8555ea24a9))
+
+* build: add utility script ([`743e1fb`](https://github.com/mbari-org/sdcat/commit/743e1fbd7d474a985cb95d5b1cc64ace0ca971cd))
+
+* build: bump to more compatible packages with rapids on CUDA13 and slimmer docker build ([`74ecd67`](https://github.com/mbari-org/sdcat/commit/74ecd670be4a48f4bdfa2aaf7d51710172672365))
+
+### Feature
+
+* feat: replace rfdetr with onnx models, add label config discovery for onnx models, and --model override for cluster commands (#64)
+
+## Summary
+
+__This is a breaking change for RF-DETR as it removes support in favor of using onnx models__
+
+- **Remove rfdetr native support**: deletes `rfdetr_model.py` and the `rfdetr` package dependency; rfdetr-based models (i2MAP-rfdetrl, i2MAP-rfdetrl-slice, rf-detrNano) are re-added to `model_map` as `onnx` type, so they continue to work via the existing ONNX path
+- **Add label config discovery**: `OnnxDetectionModel` now auto-discovers category mappings by downloading `training_config.json` from HuggingFace alongside the ONNX weights, eliminating the need to pass category names manually. Currently assumes RF-DETR style training_config.json.
+- **Migrate from Poetry to uv**: `poetry.lock` and Poetry-based CI steps replaced with `uv.lock` and `uv sync`; CI workflows updated for both `pytest.yml` and `release.yml`
+- **Add `--model` CLI option to cluster commands**: both `cluster detections` and `cluster roi` now accept `--model` to override the embedding model without editing `config.ini`; falls back to `config.ini` when omitted, matching the existing behavior of `sdcat detect --model`
+- **Update README model table** to match current `model_map` entries in `model_util.py`
+- **Fix stale test reference**: `MBARI-org/yolo26medium-v0` updated to `mbari-1m-single-class-yolo26s`; subprocess in tests uses `sys.executable` so tests run in the correct conda/uv environment ([`8673e6f`](https://github.com/mbari-org/sdcat/commit/8673e6fae3fc050ee2ea0ce2797a2dc6e2a88cc5))
+
+
 ## v1.31.0 (2026-05-08)
 
 ### Feature
